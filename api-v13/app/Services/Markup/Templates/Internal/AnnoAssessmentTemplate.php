@@ -10,7 +10,7 @@ use App\Services\Markup\Templates\ParamSpec;
 use App\Services\Markup\Templates\Template;
 
 /**
- * 阅读页句尾的评估对勾：颜色按分数档位（high / medium / low），点击看分数与理由。
+ * 阅读页句尾的评估对勾：颜色按分数档位（high / good / fair / medium / low），点击看分数与理由。
  * 没有 id 的是「同段别的句子评估过、这句没有」的灰色对勾（level none，不能点）。由批注注入生成。
  * 纯文本 / markdown 不输出。
  */

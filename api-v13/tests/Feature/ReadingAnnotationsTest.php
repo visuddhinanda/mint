@@ -204,7 +204,7 @@ it('marks unassessed sentences grey only in a paragraph that has an assessed sen
     [$channel, $sentence] = makeAnnotatedSentence();   // 9101-1，第一句
     makeSentence($channel, 9101, 1, 2, 'second sentence');
     makeSentence($channel, 9101, 2, 1, 'other paragraph');
-    makeAnchored($sentence->uid, 'assessment', ['title' => null, 'severity' => 'mqm', 'score' => 90]);
+    makeAnchored($sentence->uid, 'assessment', ['title' => null, 'severity' => 'mqm', 'score' => 95]);
 
     $display = readFirstParagraph($channel);
     expect(substr_count($display, 'anno-assessment-high'))->toBe(1)

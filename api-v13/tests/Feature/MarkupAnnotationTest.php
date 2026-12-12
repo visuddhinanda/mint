@@ -85,6 +85,16 @@ it('exposes assessments and issue marks as props in the tree', function () {
     expect($tree[2])->toMatchArray(['name' => 'anno-assessment', 'props' => ['id' => 'a1', 'score' => 65, 'level' => 'medium']]);
 });
 
+it('grades assessment scores into five levels', function (int $score, string $level) {
+    expect(AnnotationLayout::assessmentLevel($score))->toBe($level);
+})->with([
+    [100, 'high'], [95, 'high'],
+    [94, 'good'], [90, 'good'],
+    [89, 'fair'], [75, 'fair'],
+    [74, 'medium'], [60, 'medium'],
+    [59, 'low'], [0, 'low'],
+]);
+
 it('renders the unassessed mark as a level-none assessment', function () {
     $set = new AnnotationSet;
     $source = '句子'.$set->unassessedMark();

@@ -504,12 +504,15 @@ article.reader-body span.anno-issue-mark.is-active {
 /* ══════════════════════════════════════════
    九、译文评估标注
    PaliContentService::injectAnnotationNotes 注入：句尾的 span.anno-assessment-mark（对勾图标），
-   颜色按分数档位（AnnotationLayout::assessmentLevel）：high（≥80）绿、medium（≥60）橙、low 红；
+   颜色按分数档位（AnnotationLayout::assessmentLevel）：high（≥95）绿、good（≥90）蓝、fair（≥75）紫、
+   medium（≥60）橙、low 红；
    同段有句子评估过时，没评估的句子是灰色对勾（anno-assessment-none，不能点）。
    点击由 issue-popover.js 弹出分数、方法与理由，弹层条目复用 .anno-issue-item。
    ══════════════════════════════════════════ */
 
 .anno-assessment-high   { --anno-assessment-color: var(--tblr-success); }
+.anno-assessment-good   { --anno-assessment-color: var(--tblr-blue); }
+.anno-assessment-fair   { --anno-assessment-color: var(--tblr-purple); }
 .anno-assessment-medium { --anno-assessment-color: var(--tblr-warning); }
 .anno-assessment-low    { --anno-assessment-color: var(--tblr-danger); }
 /* 同段有句子评估过时，没评估的句子补的灰色对勾：只标句子边界，不能点 */

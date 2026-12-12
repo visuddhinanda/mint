@@ -4,7 +4,7 @@
 // （PaliContentService::injectAnnotationNotes → AnnotationLayout）：
 //   span.anno-issue            有位置的 issue，包住被指出的原文（交叠的已合并成一个 span）
 //   span.anno-issue-mark       没有位置的 issue，句尾的三角叹号图标
-//   span.anno-assessment-mark  译文评估，句尾的对勾图标，颜色按分数档位（high / medium / low）
+//   span.anno-assessment-mark  译文评估，句尾的对勾图标，颜色按分数档位（high / good / fair / medium / low）
 // 都带 data-discussion-ids="id1,id2"。点击后逐条取 GET /api/v3/discussions/{id}
 // （issue 与评估对匿名公开），桌面端用 Bootstrap Popover，手机端用 #annoIssueDrawer 抽屉。
 

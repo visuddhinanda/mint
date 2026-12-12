@@ -35,8 +35,12 @@ class AnnotationLayout
     /** 严重程度由轻到重；合并时取最重的，没有 severity 的最轻 */
     private const SEVERITY_RANK = ['suggestion' => 1, 'warning' => 2, 'error' => 3];
 
-    /** 评估分档的下限（含）：由高到低，都不够就是 low */
-    private const ASSESSMENT_LEVELS = ['high' => 80, 'medium' => 60];
+    /**
+     * 评估分档的下限（含）：由高到低，都不够就是 low。
+     * high 留给确认无误的句子，所以门槛高；good 是有出入但译文站得住，fair 是两解皆通一类待看的，
+     * medium 是有小问题，low 是有错。
+     */
+    private const ASSESSMENT_LEVELS = ['high' => 95, 'good' => 90, 'fair' => 75, 'medium' => 60];
 
     /** glossary 的原文或词头里不能有这些字符，否则 `[[title#原文]]` 会被拆坏 */
     private const GLOSSARY_FORBIDDEN = '/[\[\]{}|#\r\n]/u';
@@ -345,7 +349,8 @@ class AnnotationLayout
     }
 
     /**
-     * 评估分数的档位：high（≥80）/ medium（≥60）/ low。阅读器按档位着色（绿 / 橙 / 红）。
+     * 评估分数的档位：high（≥95）/ good（≥90）/ fair（≥75）/ medium（≥60）/ low。
+     * 阅读器按档位着色（绿 / 蓝 / 紫 / 橙 / 红）。
      */
     public static function assessmentLevel(int $score): string
     {
